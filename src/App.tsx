@@ -99,7 +99,12 @@ export function AppContent() {
   const [appointmentDefaultTab, setAppointmentDefaultTab] = useState<'book' | 'track'>('book');
 
   // Start in loading state for main/admin views, but NEVER load skeleton for 404 error pages
-  const [isDataLoading, setIsDataLoading] = useState(() => getInitialView() !== '404');
+  const [isDataLoading, setIsDataLoading] = useState(() => {
+    const view = getInitialView();
+    if (view === '404' || view === 'admin' || view === 'inquiries') return false;
+    if (typeof window !== 'undefined' && (window as any).INITIAL_LATEST_DATA) return false;
+    return !(typeof window !== 'undefined' && Object.keys(localStorage).some((key) => key.startsWith('dr_joshi_')));
+  });
 
   // Ensure DOM skeleton is hidden and root is visible once hydration or data is ready
   useEffect(() => {
@@ -113,15 +118,15 @@ export function AppContent() {
 
   // Entities state: Arrays initialize to empty [] so coding mock data is NEVER displayed on load!
   const [branding, setBranding] = useState<Branding>(() => getLocal(STORAGE_KEYS.BRANDING, initialBranding));
-  const [slides, setSlides] = useState<HeroSlide[]>([]);
+  const [slides, setSlides] = useState<HeroSlide[]>(() => getLocal(STORAGE_KEYS.SLIDERS, []));
   const [autobiography, setAutobiography] = useState<Autobiography>(() => getLocal(STORAGE_KEYS.AUTOBIOGRAPHY, initialAutobiography));
-  const [education, setEducation] = useState<EducationMilestone[]>([]);
-  const [experience, setExperience] = useState<ExperienceEntry[]>([]);
-  const [blogs, setBlogs] = useState<BlogArticle[]>([]);
-  const [faqs, setFaqs] = useState<FAQItem[]>([]);
-  const [usefulLinks, setUsefulLinks] = useState<UsefulLink[]>([]);
-  const [downloads, setDownloads] = useState<DownloadItem[]>([]);
-  const [gallery, setGallery] = useState<GalleryItem[]>([]);
+  const [education, setEducation] = useState<EducationMilestone[]>(() => getLocal(STORAGE_KEYS.EDUCATION, []));
+  const [experience, setExperience] = useState<ExperienceEntry[]>(() => getLocal(STORAGE_KEYS.EXPERIENCE, []));
+  const [blogs, setBlogs] = useState<BlogArticle[]>(() => getLocal(STORAGE_KEYS.BLOGS, []));
+  const [faqs, setFaqs] = useState<FAQItem[]>(() => getLocal(STORAGE_KEYS.FAQ, []));
+  const [usefulLinks, setUsefulLinks] = useState<UsefulLink[]>(() => getLocal(STORAGE_KEYS.LINKS, []));
+  const [downloads, setDownloads] = useState<DownloadItem[]>(() => getLocal(STORAGE_KEYS.DOWNLOADS, []));
+  const [gallery, setGallery] = useState<GalleryItem[]>(() => getLocal(STORAGE_KEYS.GALLERY, []));
   const [inquiries, setInquiries] = useState<PatientInquiry[]>(() => {
     try {
       const stored = localStorage.getItem(STORAGE_KEYS.INQUIRIES);
@@ -528,12 +533,12 @@ export function AppContent() {
       setIsDataLoading(false);
     });
 
-    // 2. Hard fallback safety timer: after 2000ms (within 2 seconds), always conclude skeleton loading
+    // Public routes render cached data immediately and never wait for this fallback.
     const fallbackTimer = setTimeout(() => {
       if (isMounted) {
         setIsDataLoading(false);
       }
-    }, 2000);
+    }, currentView === 'admin' || currentView === 'inquiries' ? 2000 : 0);
 
     // Public routes use the edge/local cache. Live WebSockets are reserved for CMS/admin work.
     if (currentView !== 'admin' && currentView !== 'inquiries') {
