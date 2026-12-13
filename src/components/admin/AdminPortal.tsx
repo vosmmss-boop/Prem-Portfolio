@@ -3611,14 +3611,19 @@ const DownloadsManager: React.FC<{
     setItems([...items, newD]);
   };
 
-  const handleUploadPdf = async (id: string, file: File) => {
-    if (file.type !== 'application/pdf') {
-      alert('Please select a PDF document.');
+  const handleUploadFile = async (id: string, file: File) => {
+    const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
+    const isImage = /^image\/(jpeg|jpg|png|webp|gif|svg\+xml|avif|bmp)$/i.test(file.type);
+    if (!isPdf && !isImage && !/^(application\/pdf|application\/msword|application\/vnd\.openxmlformats-officedocument\.wordprocessingml\.document|application\/vnd\.ms-excel|application\/vnd\.openxmlformats-officedocument\.spreadsheetml\.sheet|application\/vnd\.ms-powerpoint|application\/vnd\.openxmlformats-officedocument\.presentationml\.presentation|text\/plain|application\/zip)$/i.test(file.type)) {
+      alert('Please select a supported PDF, document, archive, or image file.');
       return;
     }
 
     try {
-      const result = await uploadFileToFirebaseStorage(file, 'downloads', { maxSizeMB: 20 });
+      const folder = isPdf ? 'downloads' : 'documents';
+      const result = isImage
+        ? await uploadImageToFirebaseStorage(file, 'gallery', { maxSizeMB: 20 })
+        : await uploadFileToFirebaseStorage(file, folder, { maxSizeMB: 20 });
       setItems((current) => current.map((d) => d.id === id ? {
         ...d,
         fileName: file.name,
@@ -3704,14 +3709,14 @@ const DownloadsManager: React.FC<{
 
                   <label className="px-4 py-2 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1.5 shadow-2xs">
                     <FileUp className="w-4 h-4" />
-                    <span>Upload PDF From Device</span>
+                    <span>Upload File From Device</span>
                     <input
                       type="file"
-                      accept="application/pdf"
+                      accept="application/pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.zip,image/jpeg,image/png,image/webp,image/gif,image/svg+xml,image/avif,image/bmp"
                       className="hidden"
                       onChange={(e) => {
                         const f = e.target.files?.[0];
-                        if (f) handleUploadPdf(item.id, f);
+                        if (f) handleUploadFile(item.id, f);
                       }}
                     />
                   </label>

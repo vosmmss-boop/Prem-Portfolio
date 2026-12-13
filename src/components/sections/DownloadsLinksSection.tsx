@@ -12,17 +12,10 @@ interface DownloadsLinksSectionProps {
 export const DownloadsLinksSection: React.FC<DownloadsLinksSectionProps> = ({ downloads, isLoading }) => {
   const { language } = useLanguage();
   const [viewingItem, setViewingItem] = useState<DownloadItem | null>(null);
-  const [viewerBlobUrl, setViewerBlobUrl] = useState<string | null>(null);
+  const [viewerUrl, setViewerUrl] = useState<string | null>(null);
 
-  const isRealUploadedPdf = (url?: string) =>
-    Boolean(
-      url &&
-        (url.startsWith('data:application/pdf') ||
-          url.startsWith('blob:') ||
-          url.startsWith('http://') ||
-          url.startsWith('https://') ||
-          url.endsWith('.pdf'))
-    );
+  const isHostedFile = (url?: string) =>
+    Boolean(url && (url.startsWith('https://') || url.startsWith('http://') || url.startsWith('blob:')));
 
   const buildFallbackGuideText = (item: DownloadItem) => `======================================================
 DR. PREM RAJ JOSHI - BAMS (IOM, TU), NMC Reg. 1824
@@ -44,41 +37,14 @@ Consult Dr. Prem Raj Joshi:
 • Phone / WhatsApp: +977-9848721200
 • Official Portal: https://drpremrajjoshi.com.np`;
 
-  // Convert data:application/pdf base64 URLs into a browser-renderable Blob URL when opened in the modal
   useEffect(() => {
     if (!viewingItem) {
-      if (viewerBlobUrl) {
-        URL.revokeObjectURL(viewerBlobUrl);
-        setViewerBlobUrl(null);
-      }
+      setViewerUrl(null);
       return;
     }
 
     const rawUrl = viewingItem.fileUrl || '';
-    if (rawUrl.startsWith('data:application/pdf')) {
-      try {
-        const parts = rawUrl.split(',');
-        const base64 = parts[1] || '';
-        const binaryStr = atob(base64);
-        const len = binaryStr.length;
-        const bytes = new Uint8Array(len);
-        for (let i = 0; i < len; i++) {
-          bytes[i] = binaryStr.charCodeAt(i);
-        }
-        const blob = new Blob([bytes], { type: 'application/pdf' });
-        const objectUrl = URL.createObjectURL(blob);
-        setViewerBlobUrl(objectUrl);
-        return () => {
-          URL.revokeObjectURL(objectUrl);
-        };
-      } catch {
-        setViewerBlobUrl(rawUrl);
-      }
-    } else if (isRealUploadedPdf(rawUrl)) {
-      setViewerBlobUrl(rawUrl);
-    } else {
-      setViewerBlobUrl(null);
-    }
+    setViewerUrl(isHostedFile(rawUrl) ? rawUrl : null);
   }, [viewingItem]);
 
   const handleDownload = (item: DownloadItem) => {
@@ -238,9 +204,9 @@ Consult Dr. Prem Raj Joshi:
 
             {/* Viewer Content Area */}
             <div className="flex-1 bg-neutral-100 overflow-hidden flex flex-col">
-              {viewerBlobUrl ? (
+              {viewerUrl ? (
                 <iframe
-                  src={viewerBlobUrl}
+                  src={viewerUrl}
                   title={viewingItem.titleEn}
                   loading="lazy"
                   className="w-full h-full border-0 bg-white"
@@ -281,9 +247,9 @@ Consult Dr. Prem Raj Joshi:
                 Dr. Prem Raj Joshi (BAMS, IOM, TU) · Patient Education Resource
               </span>
               <div className="flex items-center gap-2">
-                {viewerBlobUrl && (
+                {viewerUrl && (
                   <a
-                    href={viewerBlobUrl}
+                    href={viewerUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="px-3 py-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-700 rounded-lg font-semibold flex items-center gap-1"

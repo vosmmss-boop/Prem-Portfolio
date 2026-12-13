@@ -179,11 +179,11 @@ export function validateImageFile(
   if (!file) {
     return { valid: false, error: 'No image file was selected.' };
   }
-  const allowedMimePattern = /^image\/(jpeg|jpg|png|webp)$/i;
+  const allowedMimePattern = /^image\/(jpeg|jpg|png|webp|gif|svg\+xml|avif|bmp)$/i;
   if (!file.type || !allowedMimePattern.test(file.type)) {
     return {
       valid: false,
-      error: `Invalid file type (${file.type || 'unknown'}). Please select a JPG, PNG, or WebP image.`
+      error: `Invalid file type (${file.type || 'unknown'}). Please select a JPG, PNG, WebP, GIF, SVG, AVIF, or BMP image.`
     };
   }
   const maxBytes = maxSizeMB * 1024 * 1024;
