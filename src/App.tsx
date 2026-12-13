@@ -36,7 +36,8 @@ import {
   STORAGE_KEYS,
   fetchAllFirebaseData,
   parseFirebaseNodeData,
-  normalizeAssetUrls
+  normalizeAssetUrls,
+  setLocal
 } from './services/firebase';
 import { sanitizeSlug } from './utils/slugify';
 import { updateFavicon } from './utils/favicon';
@@ -496,11 +497,13 @@ export function AppContent() {
       }
     };
 
-    // 1. Instant parallel fetch: fetches full Firebase database snapshot in ~150-300ms
+    // 1. Refresh public data from Firebase database first; edge/local cache only provides instant initial paint.
     fetchAllFirebaseData(1800).then((fullData) => {
       if (!isMounted || !fullData) return;
       if (fullData.branding) {
-        setBranding(normalizeAssetUrls(fullData.branding));
+        const freshBranding = normalizeAssetUrls(fullData.branding);
+        setBranding(freshBranding);
+        setLocal(STORAGE_KEYS.BRANDING, freshBranding, false);
       }
       if (fullData.slider_images) {
         setSlides(parseFirebaseNodeData(fullData.slider_images, true));

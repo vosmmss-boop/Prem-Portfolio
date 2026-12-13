@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useLanguage } from '../../context/LanguageContext';
 import { Branding } from '../../types';
 import { formatNepalTime } from '../../utils/nepalTime';
+import { getCacheBustedImageUrl } from '../../services/firebase';
 import { initialSocialLinks } from '../../data/initialData';
 import {
   Menu,
@@ -112,7 +113,7 @@ export const Header: React.FC<HeaderProps> = ({ branding, currentView, onNavigat
             >
               <div className="relative w-9 h-9 sm:w-11 sm:h-11 md:w-12 md:h-12 rounded-full overflow-hidden border-2 border-emerald-600 shadow-sm shrink-0">
                 <img
-                  src={branding.logoUrl}
+                  src={getCacheBustedImageUrl(branding.logoUrl)}
                   alt={language === 'np' ? (branding.doctorName?.np || 'डा. प्रेम राज जोशी') : (branding.doctorName?.en || 'Dr. Prem Raj Joshi')}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                   referrerPolicy="no-referrer"

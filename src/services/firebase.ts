@@ -745,6 +745,13 @@ let prefetchedData: Record<string, any> | null = null;
  * Ultra-fast parallel REST fetch for the full Firebase Realtime Database snapshot
  * Pre-triggered at module load time so response arrives within ~100-250ms.
  */
+export function getCacheBustedImageUrl(url: string): string {
+  if (!url || (!url.startsWith('https://') && !url.startsWith('http://'))) return url;
+  if (url.includes('drpremrajjoshi.com.np') && url.includes('/assets/images/')) return url;
+  const separator = url.includes('?') ? '&' : '?';
+  return `${url}${separator}v=${Date.now()}`;
+}
+
 export function fetchAllFirebaseData(timeoutMs = 1500): Promise<Record<string, any> | null> {
   if (prefetchedData) {
     return Promise.resolve(prefetchedData);
