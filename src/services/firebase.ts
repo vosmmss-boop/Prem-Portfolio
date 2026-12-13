@@ -505,7 +505,7 @@ export function normalizeAssetUrls<T>(data: T): T {
         typeof v === 'string' &&
         v.trim().toLowerCase().startsWith('data:')
       ) {
-        out[k] = '/assets/images/doctor_portrait_1791392878397.jpg';
+        out[k] = '';
       } else if (
         (k === 'cover_image' || k === 'coverImage') &&
         typeof v === 'string' &&
@@ -749,17 +749,18 @@ export function getCacheBustedImageUrl(url: string): string {
   if (!url || (!url.startsWith('https://') && !url.startsWith('http://'))) return url;
   if (url.includes('drpremrajjoshi.com.np') && url.includes('/assets/images/')) return url;
   const separator = url.includes('?') ? '&' : '?';
-  return `${url}${separator}v=${Date.now()}`;
+  const stableVersion = String(localStorage.getItem(`${STORAGE_KEYS.BRANDING}_modified_at`) || Date.now());
+  return `${url}${separator}cb=${stableVersion}`;
 }
 
 export function fetchAllFirebaseData(timeoutMs = 1500): Promise<Record<string, any> | null> {
   if (prefetchedData) {
     return Promise.resolve(prefetchedData);
   }
-  if (typeof window !== 'undefined' && (window as any).INITIAL_LATEST_DATA) {
+  if (typeof window !== 'undefined' && (window as any).INITIAL_LATEST_DATA && cachedFetchPromise) {
     const edgeData = (window as any).INITIAL_LATEST_DATA;
-    prefetchedData = typeof edgeData === 'string' ? JSON.parse(edgeData) : edgeData;
-    return Promise.resolve(prefetchedData);
+    const edgeParsed = typeof edgeData === 'string' ? JSON.parse(edgeData) : edgeData;
+    return cachedFetchPromise.then((freshData) => freshData || edgeParsed);
   }
   if (cachedFetchPromise) {
     return cachedFetchPromise;
@@ -773,7 +774,7 @@ export function fetchAllFirebaseData(timeoutMs = 1500): Promise<Record<string, a
     const response = await fetch(`${base}/${node}.json`, {
       signal: controller.signal,
       headers: { Accept: 'application/json' },
-      cache: 'default'
+      cache: 'no-store'
     });
     if (!response.ok) return [node, null] as const;
     return [node, await response.json()] as const;

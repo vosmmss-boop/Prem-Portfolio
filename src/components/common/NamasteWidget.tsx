@@ -334,7 +334,7 @@ export const NamasteWidget: React.FC<NamasteWidgetProps> = ({
     }
   };
 
-  const currentDoctorPhoto = doctorImage || '/src/assets/images/doctor_portrait_1791392878397.jpg';
+  const currentDoctorPhoto = doctorImage || '';
 
   return (
     <>

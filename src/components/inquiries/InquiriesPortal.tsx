@@ -259,7 +259,7 @@ export const InquiriesPortal: React.FC<InquiriesPortalProps> = ({
           <div className="text-center mb-6">
             <div className="w-16 h-16 rounded-2xl overflow-hidden border-2 border-emerald-600 bg-white mx-auto mb-3 shadow-xs">
               <img
-                src={branding?.logoUrl || '/src/assets/images/doctor_portrait_1791392878397.jpg'}
+                src={branding?.logoUrl || ''}
                 alt="Dr. Prem Raj Joshi"
                 className="w-full h-full object-cover"
               />
@@ -331,7 +331,7 @@ export const InquiriesPortal: React.FC<InquiriesPortalProps> = ({
     );
   }
 
-  const doctorPhoto = branding?.logoUrl || '/src/assets/images/doctor_portrait_1791392878397.jpg';
+  const doctorPhoto = branding?.logoUrl || '';
 
   return (
     <div className="min-h-screen bg-neutral-100 flex flex-col">

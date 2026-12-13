@@ -33,7 +33,7 @@ export const AutobiographySection: React.FC<AutobiographySectionProps> = ({
     );
   }
 
-  const doctorPhoto = branding.logoUrl || autobiography.avatarUrl || "/src/assets/images/doctor_portrait_1791392878397.jpg";
+  const doctorPhoto = branding.logoUrl || autobiography.avatarUrl || '';
   const doctorName = language === 'np' ? branding.doctorName.np : branding.doctorName.en;
 
   const specialties = language === 'np'

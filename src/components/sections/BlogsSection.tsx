@@ -427,7 +427,7 @@ export const BlogsSection: React.FC<BlogsSectionProps> = ({
                     className="w-14 h-14 rounded-full overflow-hidden border-2 border-emerald-600 shrink-0 bg-white shadow-xs cursor-pointer group/doc"
                     onClick={() =>
                       setFullScreenImage({
-                        url: doctorImage || "/src/assets/images/doctor_portrait_1791392878397.jpg",
+                        url: doctorImage || '/logo.png',
                         title: "Dr. Prem Raj Joshi (BAMS, IOM, TU)",
                         subtitle: "NMC Reg. 1824 · Ayurvedic Physician"
                       })
@@ -435,7 +435,7 @@ export const BlogsSection: React.FC<BlogsSectionProps> = ({
                     title="Click to view portrait in full screen"
                   >
                     <img
-                      src={doctorImage || "/src/assets/images/doctor_portrait_1791392878397.jpg"}
+                      src={doctorImage || '/logo.png'}
                       alt="Dr. Prem Raj Joshi"
                       loading="lazy"
                       className="w-full h-full object-cover group-hover/doc:scale-110 transition-transform"

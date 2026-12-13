@@ -25,7 +25,7 @@ export const initialBranding: Branding = {
     en: 'Integrative Ayurvedic Healthcare, Classical Therapeutics & Holistic Wellness',
     np: 'एकीकृत आयुर्वेदिक चिकित्सा, शास्त्रीय उपचार तथा समग्र स्वास्थ्य परामर्श'
   },
-  logoUrl: '/assets/images/doctor_portrait_1791392878397.jpg',
+  logoUrl: '/logo.png',
   flagUrl: 'https://upload.wikimedia.org/wikipedia/commons/9/9b/Flag_of_Nepal.svg',
   nmcNumber: 'NMC Reg. 1824 / AYU-NP',
   phone: '+977-9848721200',
@@ -168,7 +168,7 @@ Beyond his clinical practice, Dr. Joshi is an avid educator, frequently conducti
       'प्रकृति अनुसारको व्यक्तिगत खानपान र जीवनशैली परामर्श'
     ]
   },
-  avatarUrl: '/assets/images/doctor_portrait_1791392878397.jpg'
+  avatarUrl: '/logo.png'
 };
 
 export const initialEducation: EducationMilestone[] = [
@@ -594,7 +594,7 @@ export const initialGallery: GalleryItem[] = [
     titleEn: 'Institute of Medicine (IOM) Alumni Medical Conference',
     titleNp: 'त्रिवि शिक्षण अस्पताल आयुर्वेद सम्मेलन',
     type: 'photo',
-    mediaUrl: '/assets/images/doctor_portrait_1791392878397.jpg',
+    mediaUrl: '/logo.png',
     captionEn: 'Dr. Joshi presenting clinical insights on integrative therapies.',
     captionNp: 'अनुसन्धान पत्र तथा केस स्टडी प्रस्तुत गर्दै डा. जोशी।',
     date: '2026-06-11'
