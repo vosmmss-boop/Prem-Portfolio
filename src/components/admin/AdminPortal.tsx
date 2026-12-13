@@ -2103,7 +2103,7 @@ const AutobiographyManager: React.FC<{
 
   const handleSaveData = (saveFn: (a: Autobiography) => void) => {
     if (data.avatarUrl && data.avatarUrl.trim().toLowerCase().startsWith('data:')) {
-      alert('Base64 images are not allowed. Please click "Add Image" to upload to ImgBB and convert it to an HTTPS URL.');
+      alert('Base64 images are not allowed. Please add an image through Firebase Storage.');
       return;
     }
     saveFn(data);
@@ -2597,7 +2597,7 @@ const ExperienceManager: React.FC<{
 };
 
 // ==========================================
-// 6. BLOGS & SLUGS (Multi-Option Cover Image Selection: ImgBB PC Upload + Direct HTTPS URL)
+// 6. BLOGS & SLUGS (Firebase PC Upload + Direct HTTPS URL)
 // ==========================================
 const DEFAULT_BLOG_COVER = 'https://drpremrajjoshi.com.np/assets/images/hero_ayurveda_clinic_1791392890876.jpg';
 
@@ -2683,13 +2683,13 @@ const BlogsManager: React.FC<{
       setCoverUploadProgress(80);
       const httpsUrl = fbRes.downloadURL;
       if (!isValidHttpsImageUrl(httpsUrl)) {
-        throw new Error('ImgBB did not return a valid https:// image link.');
+        throw new Error('Firebase Storage did not return a valid https:// image link.');
       }
 
       setCoverUploadProgress(100);
       setManualCoverUrlInput(httpsUrl);
 
-      // Update both cover_image and coverImage with the direct https://i.ibb.co/... URL
+      // Update both cover_image and coverImage with the Firebase Storage HTTPS URL.
       setEditingBlog((prev) =>
         prev
           ? {
@@ -2801,7 +2801,7 @@ const BlogsManager: React.FC<{
     if (editingBlog) {
       const currentCover = (editingBlog.cover_image || editingBlog.coverImage || '').trim();
       if (currentCover.toLowerCase().startsWith('data:')) {
-        const msg = 'Base64 data URLs are not permitted for cover_image. Please upload via ImgBB or enter an https:// URL.';
+        const msg = 'Base64 data URLs are not permitted for cover_image. Please upload to Firebase Storage or enter an https:// URL.';
         setUploadError(msg);
         if (onNotify) onNotify(`⚠️ ${msg}`, 'error');
         return null;
@@ -2990,7 +2990,7 @@ const BlogsManager: React.FC<{
               </div>
             </div>
 
-            {/* Multi-Option Cover Image Selection System (Option A: ImgBB PC Upload | Option B: Enter HTTPS Image URL) */}
+            {/* Firebase PC upload or direct HTTPS image URL */}
             <div className="md:col-span-2 space-y-3 bg-neutral-50 p-4 rounded-xl border border-neutral-200">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-neutral-200 pb-3">
                 <div>
@@ -3959,7 +3959,7 @@ const PopupNoticeManager: React.FC<{
               type="text"
               value={popup.imageUrl || ''}
               onChange={(e) => updatePopup({ imageUrl: e.target.value })}
-              placeholder="https://i.ibb.co/... or /assets/images/..."
+              placeholder="https://... or /assets/images/..."
               className="w-full p-2.5 text-xs border border-neutral-300 rounded-xl font-mono"
             />
           </div>
@@ -4277,7 +4277,7 @@ const LogoFlagManager: React.FC<{
         throw new Error('Did not receive a valid HTTPS URL from image upload.');
       }
     } catch (err: any) {
-      console.warn('ImgBB upload error, attempting Firebase fallback:', err);
+      console.warn('Logo upload error:', err);
       try {
         const fbRes = await uploadImageToFirebaseStorage(file, 'branding');
         if (fbRes.downloadURL && fbRes.downloadURL.startsWith('https://')) {
@@ -4393,7 +4393,7 @@ const LogoFlagManager: React.FC<{
               <div>
                 <span className="text-xs font-bold text-neutral-800 block">Doctor Profile Logo & Dynamic Favicon</span>
                 <span className="text-[11px] text-neutral-500 block">
-                  Automatically converted to ImgBB HTTPS and synchronized with &lt;link rel="icon"&gt; on browser tab.
+                  Uploaded to Firebase Storage HTTPS and synchronized with &lt;link rel="icon"&gt; on browser tab.
                 </span>
                 {/* Live Favicon Preview Chip */}
                 <div className="inline-flex items-center gap-1.5 mt-1 px-2.5 py-1 rounded-md bg-white border border-neutral-200 text-[10px] text-neutral-600">
@@ -4406,7 +4406,7 @@ const LogoFlagManager: React.FC<{
               </div>
             </div>
 
-            {/* Explicit Add Image Button with automated ImgBB conversion */}
+            {/* Explicit Firebase Storage image upload */}
             <div className="flex items-center gap-2">
               <label className="px-4 py-2.5 bg-emerald-700 hover:bg-emerald-800 text-white rounded-xl text-xs font-bold cursor-pointer transition-colors shadow-2xs flex items-center gap-2">
                 {isUploadingLogo ? (
@@ -4417,7 +4417,7 @@ const LogoFlagManager: React.FC<{
                 <span>{isUploadingLogo ? 'Optimizing & Uploading...' : 'Add Image (Firebase WebP)'}</span>
                 <input
                   type="file"
-                  accept="image/png,image/jpeg,image/webp,image/svg+xml,image/x-icon"
+                  accept="image/jpeg,image/png,image/webp"
                   disabled={isUploadingLogo}
                   className="hidden"
                   onChange={(e) => {
@@ -4447,7 +4447,7 @@ const LogoFlagManager: React.FC<{
                 type="text"
                 value={data.logoUrl || ''}
                 onChange={(e) => handleDirectLogoChange(e.target.value)}
-                placeholder="https://i.ibb.co/..."
+                placeholder="https://..."
                 className="flex-1 px-3 py-2 text-xs border border-neutral-300 rounded-xl bg-white font-mono focus:ring-2 focus:ring-emerald-600 focus:outline-none"
               />
               <button
@@ -4464,7 +4464,7 @@ const LogoFlagManager: React.FC<{
 
             {data.logoUrl?.toLowerCase().startsWith('data:') && (
               <div className="p-2.5 bg-amber-50 border border-amber-200 rounded-xl text-amber-800 text-xs">
-                ⚠️ <strong>Base64 detected!</strong> Base64 data images cannot be used as logos or favicons. Click the green <strong>"Add Image"</strong> button above to upload and automatically convert this file into a hosted HTTPS URL on ImgBB.
+                ⚠️ <strong>Base64 detected!</strong> Base64 data images cannot be used as logos or favicons. Click <strong>"Add Image"</strong> to upload to Firebase Storage instead.
               </div>
             )}
             {logoSuccess && <p className="text-xs text-emerald-700 font-semibold">{logoSuccess}</p>}
