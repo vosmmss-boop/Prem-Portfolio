@@ -56,11 +56,22 @@ service firebase.storage {
     }
 
     // Branding, Education, and Experience images
+    // General document storage
+    match /documents/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && request.resource.size < 20 * 1024 * 1024;
+    }
+
+    // PDF downloads
+    match /downloads/{fileName} {
+      allow read: if true;
+      allow write: if isAdmin() && isValidPdfUpload();
+    }
+
     match /{folder}/{fileName} {
       allow read: if true;
       allow write: if isAdmin() && (
-        ((folder == 'branding' || folder == 'education' || folder == 'experience') && isValidImageUpload()) ||
-        (folder == 'downloads' && isValidPdfUpload())
+        (folder == 'branding' || folder == 'education' || folder == 'experience') && isValidImageUpload()
       );
     }
   }

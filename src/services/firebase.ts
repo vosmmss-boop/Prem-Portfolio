@@ -406,6 +406,34 @@ async function tryFirebaseBucketUpload(
  * trying both primary (.firebasestorage.app) and legacy (.appspot.com) buckets, and automatically falling back
  * to optimized Realtime Database cloud persistence if the Storage bucket returns 404 or CORS block.
  */
+export async function uploadFileToFirebaseStorage(
+  file: File,
+  folder: 'downloads' | 'documents' = 'downloads',
+  options: StorageUploadOptions = {}
+): Promise<StorageUploadResult> {
+  if (!file) throw new Error('No file was selected.');
+  const maxBytes = (options.maxSizeMB ?? 20) * 1024 * 1024;
+  if (file.size > maxBytes) {
+    throw new Error(`File is too large. Maximum allowed size is ${options.maxSizeMB ?? 20} MB.`);
+  }
+
+  const safeName = sanitizeStorageFileName(options.customFileName || file.name);
+  const storagePath = `${folder}/${Date.now()}_${safeName}`;
+  await ensureFirebaseAdminAuth();
+  const activeStorage = storage || (app ? getStorage(app) : getStorage());
+  const storageRef = storageRefBuilder(activeStorage, storagePath);
+
+  await uploadBytes(storageRef, file, {
+    contentType: file.type || 'application/octet-stream',
+    cacheControl: 'public, max-age=31536000, immutable'
+  });
+  const downloadURL = await getDownloadURL(storageRef);
+  if (!downloadURL.startsWith('https://')) throw new Error('Invalid download URL returned from Firebase Storage.');
+  if (options.onProgress) options.onProgress(100);
+
+  return { downloadURL, storagePath, bucket: firebaseConfig.storageBucket };
+}
+
 export async function uploadImageToFirebaseStorage(
   file: File,
   folder: 'blog_covers' | 'editor_images' | 'gallery' | 'sliders' | 'branding' | 'education' | 'experience' = 'blog_covers',

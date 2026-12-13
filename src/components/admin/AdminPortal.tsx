@@ -26,6 +26,7 @@ import {
   checkFirebaseConnection,
   pushAllContentToFirebase,
   uploadImageToFirebaseStorage,
+  uploadFileToFirebaseStorage,
   isValidHttpsImageUrl,
   validateImageFile,
   sanitizeStorageFileName,
@@ -102,7 +103,7 @@ interface AdminPortalProps {
   onBackToSite: () => void;
 }
 
-// Device file uploader helper (uploads optimized WebP images to Firebase Storage).
+// Device image uploader helper (uploads optimized WebP images to Firebase Storage).
 function readFileAsDataUrl(
   file: File,
   callback: (url: string, name: string, size: string) => void
@@ -112,34 +113,14 @@ function readFileAsDataUrl(
       ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
       : `${Math.round(file.size / 1024)} KB`;
 
-  if (file.type.startsWith('image/')) {
-    uploadImageToFirebaseStorage(file, 'branding')
-      .then((res) => {
-        callback(res.downloadURL, file.name, size);
-      })
-      .catch((err) => {
-        console.error('Image upload failed:', err);
-      });
-  } else {
-    // Non-image files (e.g. PDF downloads) -> encode as persistent data:application/pdf URL via ArrayBuffer
-    file
-      .arrayBuffer()
-      .then((buffer) => {
-        const bytes = new Uint8Array(buffer);
-        let binary = '';
-        const chunkSize = 8192;
-        for (let i = 0; i < bytes.length; i += chunkSize) {
-          binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
-        }
-        const base64 = btoa(binary);
-        const mimeType = file.type || 'application/pdf';
-        callback(`data:${mimeType};base64,${base64}`, file.name, size);
-      })
-      .catch(() => {
-        const objectUrl = URL.createObjectURL(file);
-        callback(objectUrl, file.name, size);
-      });
+  if (!file.type.startsWith('image/')) {
+    console.error('Only image files are supported by this helper. Use the document uploader for PDFs.');
+    return;
   }
+
+  uploadImageToFirebaseStorage(file, 'branding')
+    .then((res) => callback(res.downloadURL, file.name, size))
+    .catch((err) => console.error('Image upload failed:', err));
 }
 
 export const AdminPortal: React.FC<AdminPortalProps> = ({
@@ -3630,15 +3611,25 @@ const DownloadsManager: React.FC<{
     setItems([...items, newD]);
   };
 
-  const handleUploadPdf = (id: string, file: File) => {
-    readFileAsDataUrl(file, (dataUrl, fileName, fileSize) => {
-      setItems(items.map((d) => (d.id === id ? {
+  const handleUploadPdf = async (id: string, file: File) => {
+    if (file.type !== 'application/pdf') {
+      alert('Please select a PDF document.');
+      return;
+    }
+
+    try {
+      const result = await uploadFileToFirebaseStorage(file, 'downloads', { maxSizeMB: 20 });
+      setItems((current) => current.map((d) => d.id === id ? {
         ...d,
-        fileName,
-        fileSize,
-        fileUrl: dataUrl
-      } : d)));
-    });
+        fileName: file.name,
+        fileSize: file.size > 1024 * 1024
+          ? `${(file.size / (1024 * 1024)).toFixed(1)} MB`
+          : `${Math.round(file.size / 1024)} KB`,
+        fileUrl: result.downloadURL
+      } : d));
+    } catch (error: any) {
+      alert(error?.message || 'Unable to upload PDF to Firebase Storage.');
+    }
   };
 
   return (
