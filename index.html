@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="
+      default-src 'self' https:;
+      script-src 'self' 'unsafe-inline' 'unsafe-eval' https: https://connect.facebook.net https://*.facebook.com;
+      style-src 'self' 'unsafe-inline' https:;
+      font-src 'self' data: https:;
+      connect-src 'self' https: wss: https://*.facebook.com https://*.facebook.net https://graph.facebook.com https://*.fbcdn.net;
+      img-src 'self' data: blob: https:;
+      frame-src 'self' data: blob: https: https://www.youtube.com https://www.youtube-nocookie.com https://*.facebook.com https://*.facebook.net;
+    " />
+    <base href="/" />
+    <title>Dr. Prem Raj Joshi - BAMS, IOM, TU | Ayurvedic Physician</title>
+    <meta name="description" content="Official medical portal and Ayurvedic healthcare practice of Dr. Prem Raj Joshi (BAMS, IOM, TU). Integrative consultations, health blogs, patient inquiries, and holistic medicine in Nepal." />
+    <meta name="keywords" content="Dr. Prem Raj Joshi, BAMS Doctor Nepal, Ayurvedic Physician Kathmandu, IOM TU Doctor, NMC 1824, Amlapitta treatment, Panchakarma Nepal, Ayurvedic consultation Kathmandu Dhangadhi" />
+    <meta name="author" content="Dr. Prem Raj Joshi (BAMS, IOM, TU)" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    
+    <link rel="canonical" href="https://drpremrajjoshi.com.np/" />
+
+    <!-- GitHub Pages Single Page App Deep Link URL Restorer -->
+    <script type="text/javascript">
+      (function(l) {
+        if (l.search) {
+          var q = {};
+          l.search.slice(1).split('&').forEach(function(v) {
+            var a = v.split('=');
+            q[a[0]] = a.slice(1).join('=').replace(/~and~/g, '&');
+          });
+          if (q.p !== undefined) {
+            var restored = decodeURIComponent(q.p);
+            var hash = q.h ? '#' + decodeURIComponent(q.h) : '';
+            var targetUrl = (restored.charAt(0) === '/' ? restored : '/' + restored) + hash;
+            window.history.replaceState(null, null, targetUrl);
+          }
+        }
+      }(window.location));
+    </script>
+
+    <!-- Geo & Regional Meta -->
+    <meta name="geo.region" content="NP-BA" />
+    <meta name="geo.placename" content="Kathmandu" />
+    <meta name="geo.position" content="27.7372;85.3315" />
+    <meta name="ICBM" content="27.7372, 85.3315" />
+
+    <!-- Skeleton Hydration, 0ms Frame-Zero Load & Hash Route Synchronizer -->
+    <script type="text/javascript">
+      (function() {
+        function evaluateHydrationAndRoutes() {
+          var skeleton = document.getElementById('app-skeleton');
+          var root = document.getElementById('root');
+          var hash = (window.location.hash || '').toLowerCase();
+          var path = (window.location.pathname || '').toLowerCase().replace(/\/+$/, '');
+
+          // 1. Intercept secret portal routes -> Sync to hash fragment for static host compatibility
+          if (path === '/loginprem') {
+            window.location.replace('/#loginprem');
+            return;
+          }
+          if (path === '/loginbyprem') {
+            window.location.replace('/#loginbyprem');
+            return;
+          }
+
+          if (root) root.style.display = 'block';
+
+          // Immediately remove skeleton effect for 404 error routes
+          var isKnown = path === '' || path === '/' || path === '/index.html' ||
+            path === '/track' || path === '/track-appointment' || path === '/appointment' || path === '/gallery' ||
+            path === '/loginprem' || path === '/loginbyprem' ||
+            path.indexOf('/blog/') === 0 || path.indexOf('/journey/') === 0 || path.indexOf('/experience/') === 0 ||
+            ['/about', '/home', '/journey', '/experience', '/socialmedia', '/gallery', '/blogs', '/faq', '/downloads'].indexOf(path) > -1 ||
+            hash.indexOf('loginprem') > -1 || hash.indexOf('loginbyprem') > -1;
+          if (!isKnown && skeleton) {
+            skeleton.style.display = 'none';
+          }
+
+          // 3. Secret Portal Hash Route Handling (#loginprem & #loginbyprem)
+          if (hash.indexOf('loginprem') > -1 || hash.indexOf('loginbyprem') > -1) {
+            if (skeleton) skeleton.style.display = 'none';
+            if (root) root.style.display = 'block';
+          }
+        }
+
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', evaluateHydrationAndRoutes);
+        } else {
+          evaluateHydrationAndRoutes();
+        }
+        window.addEventListener('hashchange', evaluateHydrationAndRoutes);
+      })();
+    </script>
+
+    <!-- Open Graph / Facebook & Twitter -->
+    <meta property="fb:app_id" content="966242223397117" />
+    <meta property="og:url" content="https://drpremrajjoshi.com.np/" />
+    <meta property="og:title" content="Dr. Prem Raj Joshi" />
+    <meta property="og:description" content="Official website of Dr. Prem Raj Joshi." />
+    <meta property="og:image" content="https://drpremrajjoshi.com.np/logo.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Dr. Prem Raj Joshi Official Portal" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ne_NP" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://drpremrajjoshi.com.np/" />
+    <meta name="twitter:title" content="Dr. Prem Raj Joshi" />
+    <meta name="twitter:description" content="Official website of Dr. Prem Raj Joshi." />
+    <meta name="twitter:image" content="https://drpremrajjoshi.com.np/logo.png" />
+    <meta name="twitter:site" content="@drpremrajjoshi" />
+    <meta name="twitter:creator" content="@drpremrajjoshi" />
+
+    <!-- Immediate Dynamic Favicon Synchronizer: Applies Doctor Logo as Favicon before React loads -->
+    <script type="text/javascript">
+      (function() {
+        try {
+          var fav = localStorage.getItem('dr_joshi_custom_favicon');
+          if (!fav) {
+            var b = localStorage.getItem('dr_joshi_branding');
+            if (b) {
+              var parsed = JSON.parse(b);
+              if (parsed && parsed.logoUrl && !parsed.logoUrl.startsWith('data:')) {
+                fav = parsed.logoUrl;
+              }
+            }
+          }
+          if (fav) {
+            var links = document.querySelectorAll("link[rel*='icon']");
+            for (var i = 0; i < links.length; i++) {
+              links[i].href = fav;
+            }
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Official Favicon & Apple Touch Icon Links -->
+    <link id="dynamic-favicon" rel="icon" type="image/png" sizes="32x32" href="/logo.png" />
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/logo.png" />
+
+    <!-- JSON-LD Structured Data Schema for Search Engines -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": ["Physician", "MedicalBusiness"],
+      "name": "Dr. Prem Raj Joshi",
+      "alternateName": "डा. प्रेम राज जोशी",
+      "medicalSpecialty": [
+        "Ayurvedic Medicine",
+        "Holistic Health",
+        "Kayachikitsa",
+        "Panchakarma",
+        "Gastroenterology"
+      ],
+      "url": "https://drpremrajjoshi.com.np",
+      "telephone": "+977-9848721200",
+      "email": "drpremrajjoshi@gmail.com",
+      "image": "https://drpremrajjoshi.com.np/logo.png",
+      "hasCredential": {
+        "@type": "EducationalOccupationalCredential",
+        "credentialCategory": "degree",
+        "name": "Bachelor of Ayurvedic Medicine and Surgery (BAMS)",
+        "recognizedBy": {
+          "@type": "CollegeOrUniversity",
+          "name": "Institute of Medicine (IOM), Maharajgunj Medical Campus, Tribhuvan University"
+        }
+      },
+      "identifier": "NMC Reg. 1824",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Maharajgunj Medical Zone",
+        "addressLocality": "Kathmandu",
+        "addressRegion": "Bagmati",
+        "addressCountry": "NP"
+      }
+    }
+    </script>
+
+    <!-- Typography: Plus Jakarta Sans + Mukta for Nepali Devanagari + Cormorant Garamond for editorial headings -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Mukta:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  </head>
+  <body class="bg-neutral-50 text-neutral-900 antialiased selection:bg-emerald-600 selection:text-white">
+    <!-- Immediate Zero-Latency Skeleton Container (Hidden on frame-zero when window.INITIAL_LATEST_DATA or local cache is active) -->
+    <div id="app-skeleton" style="display: none;" class="min-h-screen flex flex-col bg-neutral-50">
+      <div class="h-16 border-b border-neutral-200 bg-white/95 px-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-full bg-neutral-200 animate-pulse"></div>
+          <div>
+            <div class="w-36 h-4 bg-neutral-200 rounded animate-pulse mb-1.5"></div>
+            <div class="w-56 h-3 bg-neutral-200 rounded animate-pulse"></div>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <div class="w-16 h-8 bg-neutral-200 rounded-lg animate-pulse"></div>
+          <div class="w-24 h-8 bg-emerald-600/30 rounded-lg animate-pulse"></div>
+        </div>
+      </div>
+      <div class="max-w-7xl w-full mx-auto px-4 py-8 flex-1">
+        <div class="w-full h-80 sm:h-96 bg-neutral-200 rounded-3xl animate-pulse mb-8"></div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="h-44 bg-neutral-200 rounded-2xl animate-pulse"></div>
+          <div class="h-44 bg-neutral-200 rounded-2xl animate-pulse"></div>
+          <div class="h-44 bg-neutral-200 rounded-2xl animate-pulse"></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

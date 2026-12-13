@@ -1,0 +1,350 @@
+@import "tailwindcss";
+
+@layer base {
+  html, body {
+    scroll-behavior: smooth;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+    max-width: 100vw;
+  }
+}
+
+.font-editorial {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-nepali {
+  font-family: 'Mukta', 'Plus Jakarta Sans', sans-serif;
+}
+
+/* Medical title flickering / glowing mode */
+@keyframes title-flicker {
+  0%, 100% {
+    opacity: 1;
+    color: #047857;
+    filter: drop-shadow(0 0 4px rgba(16, 185, 129, 0.5));
+  }
+  30% {
+    opacity: 0.75;
+    color: #065f46;
+    filter: drop-shadow(0 0 1px rgba(16, 185, 129, 0.2));
+  }
+  60% {
+    opacity: 1;
+    color: #059669;
+    filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.7));
+  }
+  85% {
+    opacity: 0.82;
+    color: #047857;
+    filter: drop-shadow(0 0 2px rgba(16, 185, 129, 0.3));
+  }
+}
+
+.animate-flicker {
+  animation: title-flicker 2.8s infinite ease-in-out;
+}
+
+/* Namaste Floating Widget Pulse & Glow */
+@keyframes namaste-float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+@keyframes namaste-glow {
+  0%, 100% {
+    box-shadow: 0 10px 25px -5px rgba(5, 150, 105, 0.4), 0 0 15px rgba(16, 185, 129, 0.2);
+  }
+  50% {
+    box-shadow: 0 15px 30px -5px rgba(5, 150, 105, 0.6), 0 0 25px rgba(16, 185, 129, 0.45);
+  }
+}
+
+@keyframes gentle-wave {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-8deg);
+  }
+  75% {
+    transform: rotate(8deg);
+  }
+}
+
+.animate-namaste-float {
+  animation: namaste-float 3.5s ease-in-out infinite;
+}
+
+.animate-namaste-glow {
+  animation: namaste-glow 3s ease-in-out infinite;
+}
+
+.animate-gentle-wave {
+  animation: gentle-wave 2.2s ease-in-out infinite;
+}
+
+/* Shimmer Skeleton Animation */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    rgba(229, 231, 235, 0.8) 0%,
+    rgba(243, 244, 246, 1) 50%,
+    rgba(229, 231, 235, 0.8) 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.8s infinite ease-in-out;
+}
+
+/* Accessibility Modifications */
+.access-high-contrast {
+  filter: contrast(1.35) saturate(1.1);
+}
+
+.access-high-contrast body,
+.access-high-contrast .bg-neutral-50,
+.access-high-contrast .bg-white {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+.access-grayscale {
+  filter: grayscale(100%);
+}
+
+.access-warm {
+  filter: sepia(25%) contrast(1.05);
+}
+
+.access-dyslexia * {
+  font-family: 'Comic Sans MS', 'Mukta', sans-serif !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.1em !important;
+}
+
+.access-cursor-large,
+.access-cursor-large * {
+  cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" viewBox="0 0 24 24" fill="%23047857" stroke="%23ffffff" stroke-width="2"><polygon points="3 3 10 21 14 14 21 10 3 3"/></svg>'), auto !important;
+}
+
+/* Print Styles for Consultation / Inquiry summaries */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+}
+
+/* Universal Rich Text Editor & Rendered Content Styles */
+.rich-text-rendered h1,
+.word-editor-surface h1 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 1.25rem;
+  margin-bottom: 0.65rem;
+  color: #0a0a0a;
+}
+
+.rich-text-rendered h2,
+.word-editor-surface h2 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1.15rem;
+  margin-bottom: 0.55rem;
+  color: #171717;
+}
+
+.rich-text-rendered h3,
+.word-editor-surface h3 {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: #171717;
+}
+
+.rich-text-rendered h4,
+.word-editor-surface h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-top: 0.85rem;
+  margin-bottom: 0.4rem;
+  color: #262626;
+}
+
+.rich-text-rendered h5,
+.word-editor-surface h5 {
+  font-size: 0.975rem;
+  font-weight: 700;
+  margin-top: 0.75rem;
+  margin-bottom: 0.35rem;
+  color: #262626;
+}
+
+.rich-text-rendered h6,
+.word-editor-surface h6 {
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 0.75rem;
+  margin-bottom: 0.35rem;
+  color: #047857;
+}
+
+.rich-text-rendered p,
+.word-editor-surface p {
+  margin-bottom: 0.75rem;
+  line-height: 1.75;
+}
+
+.rich-text-rendered p:last-child,
+.word-editor-surface p:last-child {
+  margin-bottom: 0;
+}
+
+.rich-text-rendered ul,
+.word-editor-surface ul {
+  list-style-type: disc;
+  padding-left: 1.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.rich-text-rendered ol,
+.word-editor-surface ol {
+  list-style-type: decimal;
+  padding-left: 1.5rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.rich-text-rendered li,
+.word-editor-surface li {
+  margin-bottom: 0.25rem;
+}
+
+.rich-text-rendered blockquote,
+.word-editor-surface blockquote {
+  border-left: 4px solid #059669;
+  background-color: #ecfdf5;
+  padding: 0.75rem 1rem;
+  margin: 0.85rem 0;
+  border-radius: 0 0.75rem 0.75rem 0;
+  font-style: italic;
+  color: #064e3b;
+}
+
+.rich-text-rendered pre,
+.word-editor-surface pre {
+  background-color: #171717;
+  color: #e5e5e5;
+  padding: 0.85rem 1rem;
+  border-radius: 0.75rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.8125rem;
+  margin: 0.75rem 0;
+}
+
+.rich-text-rendered code,
+.word-editor-surface code {
+  background-color: #f5f5f5;
+  color: #047857;
+  padding: 0.125rem 0.35rem;
+  border-radius: 0.25rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-size: 0.85em;
+}
+
+.rich-text-rendered pre code,
+.word-editor-surface pre code {
+  background-color: transparent;
+  color: inherit;
+  padding: 0;
+}
+
+.rich-text-rendered a,
+.word-editor-surface a {
+  color: #047857;
+  text-decoration: underline;
+  font-weight: 600;
+}
+
+.rich-text-rendered a:hover,
+.word-editor-surface a:hover {
+  color: #065f46;
+}
+
+.rich-text-rendered hr,
+.word-editor-surface hr {
+  border: 0;
+  border-top: 1px solid #d4d4d4;
+  margin: 1.25rem 0;
+}
+
+.rich-text-rendered table,
+.word-editor-surface table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.875rem;
+}
+
+.rich-text-rendered th,
+.rich-text-rendered td,
+.word-editor-surface th,
+.word-editor-surface td {
+  border: 1px solid #d4d4d4;
+  padding: 0.5rem 0.75rem;
+  vertical-align: top;
+}
+
+.rich-text-rendered th,
+.word-editor-surface th {
+  background-color: #f5f5f5;
+  font-weight: 700;
+  text-align: left;
+  color: #171717;
+}
+
+.rich-text-rendered img,
+.word-editor-surface img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 0.75rem;
+  margin: 0.75rem 0;
+}
+
+.word-editor-surface:empty:before {
+  content: attr(data-placeholder);
+  color: #a3a3a3;
+  pointer-events: none;
+  display: block;
+}
+

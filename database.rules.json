@@ -1,0 +1,18 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "branding": { ".read": true, ".write": "auth != null" },
+    "slider_images": { ".read": true, ".write": "auth != null" },
+    "autobiography": { ".read": true, ".write": "auth != null" },
+    "education": { ".read": true, ".write": "auth != null" },
+    "experience": { ".read": true, ".write": "auth != null" },
+    "blogs": { ".read": true, ".write": "auth != null" },
+    "faq": { ".read": true, ".write": "auth != null" },
+    "links": { ".read": true, ".write": "auth != null" },
+    "downloads": { ".read": true, ".write": "auth != null" },
+    "gallery": { ".read": true, ".write": "auth != null" },
+    "social_links": { ".read": true, ".write": "auth != null" },
+    "patient_inquiries": { ".read": false, ".write": false }
+  }
+}
